@@ -20,7 +20,7 @@
           pname = "trident";
           inherit version;
           src = self;
-          vendorHash = "sha256-zio/e5lrXQJ0vK7OLlCYVFGToOasaix3mGQStzS9PW8=";
+          vendorHash = "sha256-F0piMYALPYs05juT6c6bSiAWcCgQ0iwISrK9m7lrJDA=";
 
           ldflags = [
             "-s" "-w"
