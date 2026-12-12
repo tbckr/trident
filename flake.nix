@@ -21,6 +21,10 @@
           inherit version;
           src = self;
           vendorHash = "sha256-F0piMYALPYs05juT6c6bSiAWcCgQ0iwISrK9m7lrJDA=";
+          # buildGoModule finds packages with `find`, which unlike Go's ./...
+          # descends into dot directories; the semgrep rule fixtures there
+          # import packages that are not vendored.
+          excludedPackages = [ ".semgrep" ];
 
           ldflags = [
             "-s" "-w"
