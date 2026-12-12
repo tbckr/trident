@@ -148,3 +148,9 @@ jobs:
 
       - name: Flake check
         run: nix flake check
+
+      # `nix flake check` only evaluates packages.default. Building it checks
+      # vendorHash, which goes stale on go.mod/go.sum changes and also when
+      # code imports another package of an already-required module.
+      - name: Build package
+        run: nix build --print-build-logs --no-link

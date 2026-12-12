@@ -221,7 +221,7 @@ File: `~/.config/trident/config.yaml` (0600). Env prefix: `TRIDENT_*`. Flag→vi
 
 ## CI/CD
 
-- `ci.yml` — test + lint + govulncheck + license-check + nix flake check (push/PR)
+- `ci.yml` — test + lint + govulncheck + license-check + nix flake check + nix build (push/PR)
 - `release.yml` — GoReleaser + SBOM + VEX + GitHub Artifact Attestation (tag push); permissions scoped to job level (`contents: write`, `id-token: write`, `attestations: write`)
   - `actions/attest-build-provenance` attests every artifact in `checksums.txt` via GitHub Artifact Attestation (recognized by OpenSSF Scorecard)
   - Verification script: `scripts/verify-release.sh <ARCHIVE>` — runs `gh attestation verify`
@@ -241,7 +241,7 @@ All `uses:` lines are SHA-pinned. Dependabot covers github-actions only — mont
 
 ## Nix Flake
 
-**`vendorHash` must be updated** when `go.mod`/`go.sum` change — set to `pkgs.lib.fakeHash`, run `nix build`, extract hash from error output.
+**`vendorHash` must be updated** when `go.mod`/`go.sum` change — set to `pkgs.lib.fakeHash`, run `nix build`, extract hash from error output. It also changes without any go.mod change when code first imports another package of an already-required module (`go mod vendor` copies only imported packages). `nix flake check` only evaluates the package; the `nix build` step in ci.yml's Nix job is what catches a stale hash.
 
 **`buildGo126Module`** — pinned to Go 1.26; bump to `buildGo1XXModule` when `go.mod` version changes. Dev shell uses `go_1_26` correspondingly.
 

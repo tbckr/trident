@@ -158,7 +158,7 @@ Examples:
 | Lint | `ci.yml` | golangci-lint v2 (strict) |
 | Vulnerability Check | `ci.yml` | govulncheck (sandboxed) |
 | License Check | `ci.yml` | Dependency license allowlist |
-| Nix Flake Check | `ci.yml` | Nix build reproducibility |
+| Nix Flake Check | `ci.yml` | `nix flake check` + `nix build` (catches a stale `vendorHash`) |
 | GoReleaser Lint | `goreleaser-lint.yml` | `.goreleaser.yaml` validation (on config changes) |
 | CodeQL | `codeql.yml` | SAST analysis for Go |
 
