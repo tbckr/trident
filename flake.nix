@@ -40,6 +40,9 @@
           '';
 
           postInstall = ''
+            # buildGoModule installs every main package; docgen is a build tool.
+            rm $out/bin/docgen
+
             installManPage $TMPDIR/docs/man/*.1
 
             installShellCompletion --cmd trident \
